@@ -1,0 +1,618 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#180c29">
+<title>A Little World Called Lavender 💜</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap');
+
+:root {
+  --purple: #b78bea;
+  --light: #ead9ff;
+  --dark: #180c29;
+  --pink: #e7b5e9;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  color: white;
+  background:
+    radial-gradient(ellipse at 15% 20%, #54336e 0%, transparent 40%),
+    radial-gradient(ellipse at 85% 75%, #48204e 0%, transparent 45%),
+    #180c29;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+#particles {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.star {
+  position: absolute;
+  color: #e8c9ff;
+  opacity: .7;
+  animation: twinkle 3s infinite alternate;
+}
+
+@keyframes twinkle {
+  from { opacity: .15; transform: scale(.7); }
+  to { opacity: .9; transform: scale(1.3); }
+}
+
+.screen {
+  min-height: 100vh;
+  display: none;
+  position: relative;
+  z-index: 2;
+  padding: 35px 22px;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.screen.active {
+  display: flex;
+  animation: appear 1s ease;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.content {
+  max-width: 650px;
+  width: 100%;
+}
+
+.eyebrow {
+  color: var(--pink);
+  font-size: 11px;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  margin-bottom: 25px;
+}
+
+h1, h2 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 500;
+}
+
+h1 {
+  font-size: clamp(43px, 10vw, 75px);
+  line-height: 1.12;
+  margin-bottom: 20px;
+}
+
+h2 {
+  font-size: clamp(32px, 7vw, 48px);
+  margin-bottom: 20px;
+}
+
+.gradient {
+  background: linear-gradient(120deg, #fff, #d6a7ff, #e9b9dc);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.description {
+  color: #d6c6df;
+  line-height: 1.9;
+  font-size: 15px;
+  max-width: 480px;
+  margin: 0 auto 30px;
+}
+
+.btn {
+  border: 1px solid #d6a7ff66;
+  background: linear-gradient(135deg, #a77ad2, #70448f);
+  color: white;
+  padding: 15px 30px;
+  border-radius: 40px;
+  font-size: 13px;
+  letter-spacing: 1px;
+  box-shadow: 0 8px 30px #a77ad244;
+  transition: .3s;
+}
+
+.btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 35px #a77ad277;
+}
+
+.small-note {
+  color: #a998b7;
+  font-size: 11px;
+  margin-top: 18px;
+}
+
+/* FLOWERS */
+
+.flower {
+  font-size: 55px;
+  display: inline-block;
+  filter: drop-shadow(0 0 15px #d8a3ff);
+  animation: float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+  50% { transform: translateY(-15px) rotate(8deg); }
+}
+
+/* LETTER */
+
+.letter {
+  background: linear-gradient(145deg, #ffffff12, #ffffff06);
+  border: 1px solid #d6a7ff33;
+  border-radius: 22px;
+  padding: 30px 25px;
+  text-align: left;
+  box-shadow: 0 20px 60px #00000030;
+  margin: 25px 0;
+}
+
+.letter p {
+  color: #e3d5ec;
+  line-height: 2;
+  font-size: 14px;
+  margin-bottom: 17px;
+}
+
+.signature {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  color: #d7a7f5;
+  font-size: 20px;
+  text-align: right;
+  margin-top: 25px;
+}
+
+/* CARDS */
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 13px;
+  margin: 30px 0;
+}
+
+.card {
+  background: #ffffff0c;
+  border: 1px solid #c9a3df30;
+  padding: 22px 12px;
+  border-radius: 18px;
+  transition: .3s;
+}
+
+.card:hover {
+  background: #b78bea20;
+  transform: translateY(-5px);
+}
+
+.card span {
+  font-size: 27px;
+  display: block;
+  margin-bottom: 12px;
+}
+
+.card p {
+  font-size: 12px;
+  color: #dfcde9;
+  line-height: 1.6;
+}
+
+/* BOUQUET */
+
+.bouquet {
+  margin: 35px auto;
+  position: relative;
+  min-height: 200px;
+}
+
+.bouquet-flowers {
+  font-size: 44px;
+  letter-spacing: -7px;
+  display: inline-block;
+  animation: bloom 2s ease-in-out infinite alternate;
+  filter: drop-shadow(0 0 15px #d6a7ff);
+}
+
+@keyframes bloom {
+  from { transform: scale(.9); }
+  to { transform: scale(1.08); }
+}
+
+.bouquet-wrap {
+  width: 115px;
+  height: 85px;
+  background: linear-gradient(135deg, #e9c0f5, #a36cbb);
+  margin: -4px auto;
+  clip-path: polygon(15% 0, 85% 0, 65% 100%, 35% 100%);
+  border-radius: 0 0 10px 10px;
+}
+
+.petal {
+  position: fixed;
+  top: -30px;
+  pointer-events: none;
+  z-index: 5;
+  animation: fall linear forwards;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(600deg);
+    opacity: 0;
+  }
+}
+
+.hidden-message {
+  display: none;
+  color: #e7b5e9;
+  margin: 22px auto;
+  line-height: 1.8;
+  animation: appear .7s ease;
+}
+
+.hidden-message.show {
+  display: block;
+}
+
+footer {
+  color: #9e89ae;
+  font-size: 11px;
+  margin-top: 35px;
+  line-height: 2;
+}
+
+@media(max-width: 420px) {
+  .cards { grid-template-columns: 1fr 1fr; }
+  .letter { padding: 23px 18px; }
+}
+</style>
+</head>
+
+<body>
+
+<div id="particles"></div>
+
+<audio id="music" loop>
+  <source src="lavender.mp3" type="audio/mpeg">
+</audio>
+
+<!-- INTRO -->
+
+<section class="screen active" id="intro">
+  <div class="content">
+    <div class="eyebrow">A little something for someone special</div>
+
+    <div class="flower">🪻</div>
+
+    <h1 class="gradient">A Little World<br>Called Lavender.</h1>
+
+    <p class="description">
+      Some people don't need to be loud to be unforgettable.
+      Sometimes, the most interesting stories come from the quietest souls.
+    </p>
+
+    <button class="btn" onclick="startExperience()">
+      Enter your little world ✨
+    </button>
+
+    <p class="small-note">A tiny surprise, made with appreciation.</p>
+  </div>
+</section>
+
+<!-- SECOND PAGE -->
+
+<section class="screen" id="welcome">
+  <div class="content">
+    <div class="eyebrow">Well, hello there</div>
+
+    <h2 class="gradient">Dear Lavender,</h2>
+
+    <p class="description">
+      Ever noticed how some people have this interesting way
+      of making an impression without even trying?
+      Well... this little corner of the internet is about one of them.
+    </p>
+
+    <div class="flower">🌷</div>
+
+    <p class="description">
+      And yes, before you ask, this entire thing was made for you.
+    </p>
+
+    <button class="btn" onclick="showScreen('letter')">
+      There's something I'd like to say →
+    </button>
+  </div>
+</section>
+
+<!-- LETTER -->
+
+<section class="screen" id="letter">
+  <div class="content">
+    <div class="eyebrow">A few words from me</div>
+
+    <h2 class="gradient">A little appreciation.</h2>
+
+    <div class="letter">
+      <p>
+        Hey Lavender,
+      </p>
+
+      <p>
+        I just wanted to take a moment to appreciate the kind
+        of person you are.
+      </p>
+
+      <p>
+        There's something genuinely interesting about you.
+        You're a little reserved, perhaps, but there's more to
+        you than meets the eye.
+      </p>
+
+      <p>
+        You're one of those people who remind others that
+        being interesting doesn't mean constantly being the
+        centre of attention.
+      </p>
+
+      <p>
+        I hope you never underestimate the little things that
+        make you who you are. Your personality, your uniqueness,
+        your quiet presence... they all matter.
+      </p>
+
+      <p>
+        Keep being wonderfully you. The world could use
+        more people who are simply comfortable being themselves.
+      </p>
+
+      <p class="signature">With appreciation 💜</p>
+    </div>
+
+    <button class="btn" onclick="showScreen('magic')">
+      There's more... 🌸
+    </button>
+  </div>
+</section>
+
+<!-- LITTLE MAGIC -->
+
+<section class="screen" id="magic">
+  <div class="content">
+    <div class="eyebrow">A few little reminders</div>
+
+    <h2 class="gradient">The Lavender Effect.</h2>
+
+    <p class="description">
+      A few things worth remembering:
+    </p>
+
+    <div class="cards">
+      <div class="card">
+        <span>🌙</span>
+        <p>You don't have to be loud to shine.</p>
+      </div>
+
+      <div class="card">
+        <span>✨</span>
+        <p>Being different is a beautiful thing.</p>
+      </div>
+
+      <div class="card">
+        <span>🦋</span>
+        <p>Your own pace is perfectly valid.</p>
+      </div>
+
+      <div class="card">
+        <span>💜</span>
+        <p>Never stop being your interesting self.</p>
+      </div>
+    </div>
+
+    <button class="btn" onclick="showScreen('bouquet')">
+      One last surprise 🎁
+    </button>
+  </div>
+</section>
+
+<!-- FLOWER SURPRISE -->
+
+<section class="screen" id="bouquet">
+  <div class="content">
+    <div class="eyebrow">Just for you</div>
+
+    <h2 class="gradient">A bouquet of purple.</h2>
+
+    <p class="description">
+      Because flowers are beautiful, and sometimes
+      a little beauty is all a day needs.
+    </p>
+
+    <div class="bouquet">
+      <div class="bouquet-flowers">🪻💜🌸🪻</div>
+      <div class="bouquet-wrap"></div>
+      <div style="font-size:28px;margin-top:10px">🎀</div>
+    </div>
+
+    <button class="btn" onclick="celebrate()">
+      Make it bloom ✨
+    </button>
+
+    <p class="hidden-message" id="bloomMessage">
+      A little bouquet for a rather lovely human. 💜
+    </p>
+
+    <button class="btn" style="margin-top:25px" onclick="showScreen('ending')">
+      Continue →
+    </button>
+  </div>
+</section>
+
+<!-- ENDING -->
+
+<section class="screen" id="ending">
+  <div class="content">
+    <div class="flower">💜</div>
+
+    <div class="eyebrow">And that's a wrap</div>
+
+    <h1 class="gradient">Stay wonderfully you.</h1>
+
+    <p class="description">
+      I hope this little corner of the internet brought
+      a smile to your face.
+
+      <br><br>
+
+      Never forget that there's beauty in being yourself,
+      even in the quietest moments.
+    </p>
+
+    <h2 style="font-size:25px;color:#d9b4f0">
+      Keep being Lavender. 🪻
+    </h2>
+
+    <button class="btn" onclick="showScreen('intro')" style="margin-top:30px">
+      Relive the little surprise ↻
+    </button>
+
+    <footer>
+      A little digital gift, made with appreciation.<br>
+      End of this little adventure. ✨
+    </footer>
+  </div>
+</section>
+
+<script>
+
+// CREATE BACKGROUND STARS
+
+const particles = document.getElementById("particles");
+
+for(let i=0; i<55; i++){
+  const star = document.createElement("span");
+  star.className = "star";
+  star.textContent = "✦";
+
+  star.style.left = Math.random()*100+"%";
+  star.style.top = Math.random()*100+"%";
+  star.style.fontSize = (5+Math.random()*10)+"px";
+  star.style.animationDelay = Math.random()*4+"s";
+
+  particles.appendChild(star);
+}
+
+// SCREEN NAVIGATION
+
+function showScreen(id){
+  document.querySelectorAll(".screen").forEach(screen=>{
+    screen.classList.remove("active");
+  });
+
+  document.getElementById(id).classList.add("active");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+// START EXPERIENCE + MUSIC
+
+function startExperience(){
+  const music = document.getElementById("music");
+
+  music.volume = 0.45;
+
+  music.play().catch(()=>{
+    console.log("Music playback requires another tap.");
+  });
+
+  showScreen("welcome");
+}
+
+// FLOWER PETALS
+
+function createPetal(){
+  const petal = document.createElement("div");
+
+  petal.className = "petal";
+  petal.textContent = ["🌸","💜","✿","🪻","✨"][
+    Math.floor(Math.random()*5)
+  ];
+
+  petal.style.left = Math.random()*100+"vw";
+  petal.style.fontSize = (12+Math.random()*20)+"px";
+  petal.style.animationDuration = (5+Math.random()*6)+"s";
+
+  document.body.appendChild(petal);
+
+  setTimeout(()=>petal.remove(),11000);
+}
+
+setInterval(createPetal,900);
+
+// FLOWER CELEBRATION
+
+function celebrate(){
+
+  document.getElementById("bloomMessage").classList.add("show");
+
+  for(let i=0;i<65;i++){
+    setTimeout(createPetal,i*35);
+  }
+}
+
+// EXTRA SPARKLES
+
+document.addEventListener("click",function(e){
+
+  const sparkle = document.createElement("span");
+
+  sparkle.textContent = "✦";
+  sparkle.style.position = "fixed";
+  sparkle.style.left = e.clientX+"px";
+  sparkle.style.top = e.clientY+"px";
+  sparkle.style.color = "#e6baff";
+  sparkle.style.pointerEvents = "none";
+  sparkle.style.zIndex = "10";
+  sparkle.style.fontSize = "18px";
+
+  document.body.appendChild(sparkle);
+
+  sparkle.animate([
+    {transform:"scale(0)",opacity:1},
+    {transform:"translateY(-35px) scale(1.5)",opacity:0}
+  ],{
+    duration:700,
+    easing:"ease-out"
+  });
+
+  setTimeout(()=>sparkle.remove(),750);
+});
+
+</script>
+
+</body>
+</html>
